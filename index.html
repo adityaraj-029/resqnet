@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResQNet — Disaster Management</title>
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Favicon emoji fallback -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+
+  <!-- ========== ALERT BANNER ========== -->
+  <div class="alert-banner" id="alertBanner">
+    <span class="alert-icon">⚠️</span>
+    <span id="alertText">Loading live alerts...</span>
+    <button class="alert-close" onclick="closeAlert()">✕</button>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">ResQNet <span class="logo-version">2.0</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="map.html">Shelter Map</a></li>
+      <li><a href="volunteer.html">Volunteer</a></li>
+      <li><a href="sos.html" class="sos-link">🆘 SOS</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🟢 System Active — Works Offline</div>
+      <h1 class="hero-title">
+        Disaster Response<br/>
+        <span class="hero-highlight">For Every Indian</span>
+      </h1>
+      <p class="hero-subtitle">
+        Real-time alerts · Offline maps · Community SOS · Volunteer coordination —
+        all in one app that works even without internet.
+      </p>
+      <div class="hero-buttons">
+        <a href="sos.html" class="btn btn-danger">🆘 Send SOS</a>
+        <a href="map.html" class="btn btn-primary">📍 Find Shelter</a>
+        <a href="volunteer.html" class="btn btn-outline">🙋 Volunteer</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">Live Monitoring</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">⚡</span>
+        <span class="stat-label">Offline Ready</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">🗺️</span>
+        <span class="stat-label">Live Shelter Map</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">🆘</span>
+        <span class="stat-label">One-Tap SOS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES SECTION ========== -->
+  <section class="features" id="features">
+    <h2 class="section-title">What ResQNet Does</h2>
+    <p class="section-sub">Everything existing portals like NDMA don't have</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>Works Offline</h3>
+        <p>Pre-cached maps, shelter data and SOS forms work with zero internet — when towers go down.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Live Shelter Map</h3>
+        <p>Find nearest shelters, relief camps and flood zones on an interactive map, updated in real time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🆘</div>
+        <h3>SOS + GPS</h3>
+        <p>One tap sends your exact GPS location as a distress signal. Auto-syncs when internet returns.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Push Alerts</h3>
+        <p>Emergency notifications reach you even when the browser is closed, via Web Push API.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Community Reports</h3>
+        <p>Citizens report road blocks, power outages and shelter status. Verified by community upvotes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Volunteer Board</h3>
+        <p>Register as a volunteer, get tasks assigned and update your status directly from the app.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATUS SECTION ========== -->
+  <section class="status-section">
+    <h2 class="section-title">Live Status</h2>
+    <div class="status-grid">
+      <div class="status-card safe">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Delhi NCR</strong>
+          <p>No active alerts</p>
+        </div>
+      </div>
+      <div class="status-card warning">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Kerala Coast</strong>
+          <p>Flood Watch — Level 2</p>
+        </div>
+      </div>
+      <div class="status-card danger">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Assam Valley</strong>
+          <p>🚨 Active Flood Alert</p>
+        </div>
+      </div>
+      <div class="status-card safe">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Mumbai</strong>
+          <p>No active alerts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">🛡️ ResQNet 2.0</div>
+      <p class="footer-text">Built for India. Works offline. Saves lives.</p>
+      <div class="footer-links">
+        <a href="map.html">Shelter Map</a>
+        <a href="volunteer.html">Volunteer</a>
+        <a href="sos.html">SOS</a>
+      </div>
+      <p class="footer-copy">© 2026 Aditya Raj · SkyForger Technologies Internship</p>
+    </div>
+  </footer>
+
+  <!-- Your JS -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

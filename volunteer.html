@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Volunteer — ResQNet 2.0</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .vol-hero {
+      background: linear-gradient(135deg, #1a3c6e, #2e75b6);
+      color: white;
+      padding: 50px 24px 40px;
+      text-align: center;
+    }
+
+    .vol-hero h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .vol-hero p {
+      font-size: 16px;
+      opacity: 0.85;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .vol-stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .vol-stat {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px 24px;
+      text-align: center;
+    }
+
+    .vol-stat strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .vol-stat span {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    /* Main content */
+    .vol-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Tabs */
+    .vol-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 0;
+    }
+
+    .vol-tab {
+      padding: 10px 22px;
+      border: none;
+      background: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #888;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+
+    .vol-tab.active {
+      color: #1a3c6e;
+      border-bottom-color: #1a3c6e;
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Registration form */
+    .vol-form {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .vol-form h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a3c6e;
+      margin-bottom: 6px;
+    }
+
+    .vol-form .form-sub {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      color: #333;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #2e75b6;
+    }
+
+    /* Skills checkboxes */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .skill-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .skill-chip input[type="checkbox"] {
+      width: auto;
+      padding: 0;
+      border: none;
+      accent-color: #1a3c6e;
+    }
+
+    .skill-chip:has(input:checked) {
+      border-color: #2e75b6;
+      background: #e8f0fb;
+      color: #1a3c6e;
+      font-weight: 600;
+    }
+
+    .submit-vol-btn {
+      width: 100%;
+      padding: 15px;
+      background: #1a3c6e;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.2s;
+    }
+
+    .submit-vol-btn:hover {
+      background: #2e75b6;
+      transform: translateY(-1px);
+    }
+
+    /* Success */
+    .vol-success {
+      display: none;
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .vol-success.show {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .vol-success h3 {
+      font-size: 22px;
+      color: #155724;
+      margin: 12px 0 8px;
+    }
+
+    .vol-success p {
+      font-size: 14px;
+      color: #155724;
+      opacity: 0.9;
+    }
+
+    /* Task board */
+    .task-board h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a3c6e;
+      margin-bottom: 6px;
+    }
+
+    .task-sub {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    .task-card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-left: 4px solid #2e75b6;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .task-card.urgent {
+      border-left-color: #c0392b;
+    }
+
+    .task-card.done {
+      border-left-color: #27ae60;
+      opacity: 0.7;
+    }
+
+    .task-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a3c6e;
+      margin-bottom: 4px;
+    }
+
+    .task-meta {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .task-badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-urgent  { background: #f8d7da; color: #721c24; }
+    .badge-open    { background: #cce5ff; color: #004085; }
+    .badge-done    { background: #d4edda; color: #155724; }
+
+    /* Volunteer list */
+    .vol-list h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a3c6e;
+      margin-bottom: 6px;
+    }
+
+    .vol-card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .vol-avatar {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #1a3c6e, #2e75b6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      color: white;
+      font-weight: 700;
+    }
+
+    .vol-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a3c6e;
+      margin-bottom: 2px;
+    }
+
+    .vol-skill {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .vol-status {
+      margin-left: auto;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .status-active   { background: #d4edda; color: #155724; }
+    .status-onfield  { background: #fff3cd; color: #856404; }
+    .status-standby  { background: #cce5ff; color: #004085; }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-banner" id="alertBanner">
+    <span class="alert-icon">🤝</span>
+    <span id="alertText">🙋 Volunteers needed urgently in Assam — register now!</span>
+    <button class="alert-close" onclick="closeAlert()">✕</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">ResQNet <span class="logo-version">2.0</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="map.html">Shelter Map</a></li>
+      <li><a href="volunteer.html" class="active">Volunteer</a></li>
+      <li><a href="sos.html" class="sos-link">🆘 SOS</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="vol-hero">
+    <h1>🤝 Volunteer with ResQNet</h1>
+    <p>Join thousands of volunteers across India helping communities survive and recover from disasters.</p>
+    <div class="vol-stats">
+      <div class="vol-stat"><strong>2,847</strong><span>Active Volunteers</span></div>
+      <div class="vol-stat"><strong>148</strong><span>Tasks Assigned</span></div>
+      <div class="vol-stat"><strong>23</strong><span>States Covered</span></div>
+      <div class="vol-stat"><strong>12K+</strong><span>Lives Impacted</span></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="vol-content">
+
+    <!-- TABS -->
+    <div class="vol-tabs">
+      <button class="vol-tab active" onclick="switchTab('register', this)">📝 Register</button>
+      <button class="vol-tab" onclick="switchTab('tasks', this)">📋 Task Board</button>
+      <button class="vol-tab" onclick="switchTab('volunteers', this)">👥 Volunteers</button>
+    </div>
+
+    <!-- TAB: REGISTER -->
+    <div class="tab-panel active" id="tab-register">
+
+      <div class="vol-success" id="volSuccess">
+        <div style="font-size:48px">🎉</div>
+        <h3>You're registered!</h3>
+        <p>Welcome to ResQNet Volunteer Network, <strong id="volNameDisplay"></strong>!<br/>
+        You'll receive task assignments and alerts shortly.<br/>
+        Check the <strong>Task Board</strong> tab for available tasks.</p>
+      </div>
+
+      <div class="vol-form" id="volForm">
+        <h2>Join as a Volunteer</h2>
+        <p class="form-sub">Fill in your details — we'll match you with tasks in your area.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="volName" placeholder="Your full name"/>
+          </div>
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" id="volAge" placeholder="Your age" min="16"/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="volPhone" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="volEmail" placeholder="your@email.com"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Your City / District *</label>
+          <input type="text" id="volCity" placeholder="e.g. Patna, Bihar"/>
+        </div>
+
+        <div class="form-group">
+          <label>Availability</label>
+          <select id="volAvail">
+            <option value="">Select availability</option>
+            <option value="fulltime">Full-time (during disaster)</option>
+            <option value="weekend">Weekends only</option>
+            <option value="evening">Evenings only</option>
+            <option value="anytime">Anytime — on call</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Skills (select all that apply)</label>
+          <div class="skills-grid">
+            <label class="skill-chip"><input type="checkbox" value="firstaid"/> 🩺 First Aid</label>
+            <label class="skill-chip"><input type="checkbox" value="driving"/> 🚗 Driving</label>
+            <label class="skill-chip"><input type="checkbox" value="swimming"/> 🏊 Swimming</label>
+            <label class="skill-chip"><input type="checkbox" value="cooking"/> 🍳 Cooking</label>
+            <label class="skill-chip"><input type="checkbox" value="medical"/> 🏥 Medical</label>
+            <label class="skill-chip"><input type="checkbox" value="tech"/> 💻 Tech/IT</label>
+            <label class="skill-chip"><input type="checkbox" value="language"/> 🗣️ Languages</label>
+            <label class="skill-chip"><input type="checkbox" value="construction"/> 🔨 Construction</label>
+            <label class="skill-chip"><input type="checkbox" value="coordination"/> 📋 Coordination</label>
+          </div>
+        </div>
+
+        <button class="submit-vol-btn" onclick="registerVolunteer()">
+          🤝 Register as Volunteer
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB: TASKS -->
+    <div class="tab-panel" id="tab-tasks">
+      <div class="task-board">
+        <h2>📋 Available Tasks</h2>
+        <p class="task-sub">Tasks assigned by coordinators — claim one and help now.</p>
+
+        <div class="task-card urgent">
+          <div>
+            <div class="task-title">🚣 Boat rescue — Brahmaputra River, Assam</div>
+            <div class="task-meta">📍 Majuli Island, Assam &nbsp;·&nbsp; 👥 Need 8 volunteers &nbsp;·&nbsp; 🕐 Posted 2 hrs ago</div>
+          </div>
+          <span class="task-badge badge-urgent">🔴 Urgent</span>
+        </div>
+
+        <div class="task-card urgent">
+          <div>
+            <div class="task-title">🍱 Food distribution — Relief Camp, Guwahati</div>
+            <div class="task-meta">📍 Kamrup District, Assam &nbsp;·&nbsp; 👥 Need 12 volunteers &nbsp;·&nbsp; 🕐 Posted 4 hrs ago</div>
+          </div>
+          <span class="task-badge badge-urgent">🔴 Urgent</span>
+        </div>
+
+        <div class="task-card">
+          <div>
+            <div class="task-title">🏥 Medical camp setup — Noida Relief Centre</div>
+            <div class="task-meta">📍 Sector 62, Noida &nbsp;·&nbsp; 👥 Need 5 volunteers &nbsp;·&nbsp; 🕐 Posted 6 hrs ago</div>
+          </div>
+          <span class="task-badge badge-open">🔵 Open</span>
+        </div>
+
+        <div class="task-card">
+          <div>
+            <div class="task-title">📦 Supply sorting — Dwarka Relief Camp, Delhi</div>
+            <div class="task-meta">📍 Sector 10, Dwarka &nbsp;·&nbsp; 👥 Need 6 volunteers &nbsp;·&nbsp; 🕐 Posted 8 hrs ago</div>
+          </div>
+          <span class="task-badge badge-open">🔵 Open</span>
+        </div>
+
+        <div class="task-card">
+          <div>
+            <div class="task-title">🧒 Child care — Shelter, Rohini Delhi</div>
+            <div class="task-meta">📍 Sector 7, Rohini &nbsp;·&nbsp; 👥 Need 4 volunteers &nbsp;·&nbsp; 🕐 Posted 10 hrs ago</div>
+          </div>
+          <span class="task-badge badge-open">🔵 Open</span>
+        </div>
+
+        <div class="task-card done">
+          <div>
+            <div class="task-title">🚛 Supply truck loading — Gurgaon depot</div>
+            <div class="task-meta">📍 DLF Phase 2, Gurgaon &nbsp;·&nbsp; ✅ Completed by 10 volunteers</div>
+          </div>
+          <span class="task-badge badge-done">✅ Done</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: VOLUNTEERS -->
+    <div class="tab-panel" id="tab-volunteers">
+      <div class="vol-list">
+        <h2>👥 Active Volunteers</h2>
+        <p class="task-sub" style="margin-bottom:20px;">Verified volunteers currently on the network.</p>
+
+        <div class="vol-card">
+          <div class="vol-avatar">R</div>
+          <div>
+            <div class="vol-name">Rahul Sharma</div>
+            <div class="vol-skill">🩺 First Aid · 🚗 Driving</div>
+            <div class="vol-skill" style="font-size:12px;margin-top:2px;">📍 Delhi NCR</div>
+          </div>
+          <span class="vol-status status-onfield">🟡 On Field</span>
+        </div>
+
+        <div class="vol-card">
+          <div class="vol-avatar">P</div>
+          <div>
+            <div class="vol-name">Priya Nair</div>
+            <div class="vol-skill">🏥 Medical · 🗣️ Malayalam, Hindi</div>
+            <div class="vol-skill" style="font-size:12px;margin-top:2px;">📍 Kochi, Kerala</div>
+          </div>
+          <span class="vol-status status-active">🟢 Available</span>
+        </div>
+
+        <div class="vol-card">
+          <div class="vol-avatar">A</div>
+          <div>
+            <div class="vol-name">Aditya Raj</div>
+            <div class="vol-skill">💻 Tech/IT · 📋 Coordination</div>
+            <div class="vol-skill" style="font-size:12px;margin-top:2px;">📍 Your City</div>
+          </div>
+          <span class="vol-status status-active">🟢 Available</span>
+        </div>
+
+        <div class="vol-card">
+          <div class="vol-avatar">S</div>
+          <div>
+            <div class="vol-name">Sneha Patel</div>
+            <div class="vol-skill">🍳 Cooking · 📋 Coordination</div>
+            <div class="vol-skill" style="font-size:12px;margin-top:2px;">📍 Ahmedabad, Gujarat</div>
+          </div>
+          <span class="vol-status status-standby">🔵 Standby</span>
+        </div>
+
+        <div class="vol-card">
+          <div class="vol-avatar">M</div>
+          <div>
+            <div class="vol-name">Mohammed Raza</div>
+            <div class="vol-skill">🏊 Swimming · 🚣 Rescue</div>
+            <div class="vol-skill" style="font-size:12px;margin-top:2px;">📍 Guwahati, Assam</div>
+          </div>
+          <span class="vol-status status-onfield">🟡 On Field</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end vol-content -->
+
+  <script>
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.vol-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    function registerVolunteer() {
+      const name  = document.getElementById('volName').value;
+      const phone = document.getElementById('volPhone').value;
+      const city  = document.getElementById('volCity').value;
+
+      if (!name || !phone || !city) {
+        alert('Please fill in Name, Phone and City.');
+        return;
+      }
+
+      // Save to localStorage
+      const volData = {
+        name, phone, city,
+        age:   document.getElementById('volAge').value,
+        email: document.getElementById('volEmail').value,
+        avail: document.getElementById('volAvail').value,
+        time:  new Date().toISOString()
+      };
+
+      const vols = JSON.parse(localStorage.getItem('volunteers') || '[]');
+      vols.push(volData);
+      localStorage.setItem('volunteers', JSON.stringify(vols));
+
+      document.getElementById('volNameDisplay').textContent = name;
+      document.getElementById('volForm').style.display = 'none';
+      document.getElementById('volSuccess').classList.add('show');
+    }
+
+    function closeAlert() {
+      document.getElementById('alertBanner').style.display = 'none';
+    }
+
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

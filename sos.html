@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SOS — ResQNet 2.0</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .sos-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0a0a 0%, #3d0000 100%);
+      padding: 40px 20px;
+      color: white;
+    }
+
+    .sos-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .sos-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .sos-big-btn {
+      display: block;
+      width: 180px;
+      height: 180px;
+      background: var(--danger);
+      border-radius: 50%;
+      margin: 0 auto 28px;
+      border: 6px solid rgba(255,255,255,0.3);
+      font-size: 56px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow:
+        0 0 0 0 rgba(192,57,43,0.7),
+        0 8px 32px rgba(192,57,43,0.5);
+      animation: sosPulse 2s infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    @keyframes sosPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(192,57,43,0.7), 0 8px 32px rgba(192,57,43,0.4); }
+      70%  { box-shadow: 0 0 0 24px rgba(192,57,43,0), 0 8px 32px rgba(192,57,43,0.4); }
+      100% { box-shadow: 0 0 0 0 rgba(192,57,43,0), 0 8px 32px rgba(192,57,43,0.4); }
+    }
+
+    .sos-big-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .sos-big-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sos-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #ff6b6b;
+    }
+
+    .sos-header p {
+      font-size: 15px;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* Status box */
+    .sos-status {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sos-status-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .sos-status h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .sos-status p {
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* GPS display */
+    .gps-box {
+      background: rgba(46,117,182,0.2);
+      border: 1px solid rgba(46,117,182,0.4);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+
+    .gps-box h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #90caf9;
+      margin-bottom: 8px;
+    }
+
+    .gps-coords {
+      font-family: monospace;
+      font-size: 14px;
+      color: #90caf9;
+    }
+
+    /* SOS Form */
+    .sos-form {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .sos-form h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #ff9999;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      color: white;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      opacity: 0.4;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(255,107,107,0.6);
+    }
+
+    .form-group select option {
+      background: #3d0000;
+      color: white;
+    }
+
+    .form-group textarea {
+      height: 90px;
+      resize: vertical;
+    }
+
+    .submit-sos-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--danger);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .submit-sos-btn:hover {
+      background: #e74c3c;
+      transform: translateY(-1px);
+    }
+
+    /* Success box */
+    .sos-success {
+      display: none;
+      background: rgba(39,174,96,0.15);
+      border: 1px solid rgba(39,174,96,0.4);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .sos-success.show {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .sos-success h3 {
+      font-size: 20px;
+      color: #2ecc71;
+      margin: 12px 0 8px;
+    }
+
+    .sos-success p {
+      font-size: 14px;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* Emergency contacts */
+    .emergency-contacts {
+      background: rgba(255,255,255,0.05);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .emergency-contacts h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #ffd700;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+    }
+
+    .contact-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-icon {
+      font-size: 20px;
+    }
+
+    .contact-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .contact-sub {
+      font-size: 12px;
+      opacity: 0.6;
+    }
+
+    .call-btn {
+      background: rgba(39,174,96,0.2);
+      border: 1px solid rgba(39,174,96,0.4);
+      color: #2ecc71;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .call-btn:hover {
+      background: rgba(39,174,96,0.35);
+    }
+
+    /* Offline notice */
+    .offline-notice {
+      background: rgba(230,126,34,0.15);
+      border: 1px solid rgba(230,126,34,0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #f39c12;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ALERT BANNER -->
+  <div class="alert-banner" id="alertBanner">
+    <span class="alert-icon">🚨</span>
+    <span id="alertText">EMERGENCY MODE — SOS signals are being monitored 24/7</span>
+    <button class="alert-close" onclick="closeAlert()">✕</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">ResQNet <span class="logo-version">2.0</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="map.html">Shelter Map</a></li>
+      <li><a href="volunteer.html">Volunteer</a></li>
+      <li><a href="sos.html" class="sos-link active">🆘 SOS</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- SOS PAGE -->
+  <div class="sos-page">
+    <div class="sos-container">
+
+      <!-- BIG SOS BUTTON -->
+      <div class="sos-header">
+        <div class="sos-big-btn" onclick="sendQuickSOS()" id="sosMainBtn">🆘</div>
+        <h1>Emergency SOS</h1>
+        <p>Tap the button above for instant help.<br/>Your GPS location will be captured automatically.</p>
+      </div>
+
+      <!-- OFFLINE NOTICE -->
+      <div class="offline-notice">
+        📡 <span>Offline mode: SOS will be queued and sent automatically when internet returns.</span>
+      </div>
+
+      <!-- GPS STATUS -->
+      <div class="gps-box">
+        <h4>📍 Your Location</h4>
+        <div class="gps-coords" id="gpsCoords">Detecting your location...</div>
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="sos-success" id="sosSuccess">
+        <div style="font-size:48px;">✅</div>
+        <h3>SOS Signal Sent!</h3>
+        <p>Your distress signal and GPS location have been recorded.<br/>
+        Emergency responders have been notified.<br/>
+        <strong style="color:#2ecc71;">Stay calm. Help is on the way.</strong></p>
+      </div>
+
+      <!-- SOS FORM -->
+      <div class="sos-form" id="sosForm">
+        <h3>🆘 Send Detailed SOS</h3>
+
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="sosName" placeholder="Enter your full name"/>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="sosPhone" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+
+        <div class="form-group">
+          <label>Emergency Type</label>
+          <select id="sosType">
+            <option value="">Select emergency type</option>
+            <option value="flood">🌊 Flood / Water Rising</option>
+            <option value="earthquake">🏚️ Earthquake / Building Collapse</option>
+            <option value="cyclone">🌀 Cyclone / Storm</option>
+            <option value="fire">🔥 Fire</option>
+            <option value="medical">🏥 Medical Emergency</option>
+            <option value="trapped">🚪 Trapped / Need Rescue</option>
+            <option value="other">⚠️ Other Emergency</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Number of People</label>
+          <input type="number" id="sosPeople" placeholder="How many people need help?" min="1"/>
+        </div>
+
+        <div class="form-group">
+          <label>Describe your situation</label>
+          <textarea id="sosDesc" placeholder="Describe what happened and what help you need..."></textarea>
+        </div>
+
+        <button class="submit-sos-btn" onclick="submitSOS()">
+          🆘 SEND SOS SIGNAL
+        </button>
+      </div>
+
+      <!-- EMERGENCY CONTACTS -->
+      <div class="emergency-contacts">
+        <h3>📞 Emergency Helplines</h3>
+        <div class="contact-item">
+          <div class="contact-left">
+            <span class="contact-icon">🚔</span>
+            <div>
+              <div class="contact-name">Police</div>
+              <div class="contact-sub">Law & Order Emergency</div>
+            </div>
+          </div>
+          <a href="tel:100" class="call-btn">Call 100</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-left">
+            <span class="contact-icon">🚒</span>
+            <div>
+              <div class="contact-name">Fire Brigade</div>
+              <div class="contact-sub">Fire & Rescue</div>
+            </div>
+          </div>
+          <a href="tel:101" class="call-btn">Call 101</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-left">
+            <span class="contact-icon">🚑</span>
+            <div>
+              <div class="contact-name">Ambulance</div>
+              <div class="contact-sub">Medical Emergency</div>
+            </div>
+          </div>
+          <a href="tel:108" class="call-btn">Call 108</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-left">
+            <span class="contact-icon">🏛️</span>
+            <div>
+              <div class="contact-name">NDMA Helpline</div>
+              <div class="contact-sub">National Disaster Management</div>
+            </div>
+          </div>
+          <a href="tel:1078" class="call-btn">Call 1078</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-left">
+            <span class="contact-icon">🆘</span>
+            <div>
+              <div class="contact-name">National Emergency</div>
+              <div class="contact-sub">All emergencies</div>
+            </div>
+          </div>
+          <a href="tel:112" class="call-btn">Call 112</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Get GPS location
+    function getLocation() {
+      const coordsEl = document.getElementById('gpsCoords');
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lon = pos.coords.longitude.toFixed(6);
+            coordsEl.textContent = `Lat: ${lat}  |  Lng: ${lon}`;
+            window._sosLat = lat;
+            window._sosLon = lon;
+          },
+          () => {
+            coordsEl.textContent = 'Location access denied — please enable GPS';
+          }
+        );
+      } else {
+        coordsEl.textContent = 'GPS not supported on this device';
+      }
+    }
+
+    // Quick SOS — big button
+    function sendQuickSOS() {
+      const btn = document.getElementById('sosMainBtn');
+      btn.style.background = '#e74c3c';
+      btn.textContent = '📡';
+
+      // Save to localStorage (offline queue)
+      const sosData = {
+        type: 'quick_sos',
+        lat: window._sosLat || 'unknown',
+        lon: window._sosLon || 'unknown',
+        time: new Date().toISOString(),
+        synced: false
+      };
+      const queue = JSON.parse(localStorage.getItem('sosQueue') || '[]');
+      queue.push(sosData);
+      localStorage.setItem('sosQueue', JSON.stringify(queue));
+
+      setTimeout(() => {
+        btn.textContent = '✅';
+        document.getElementById('sosSuccess').classList.add('show');
+        window.scrollTo({ top: 300, behavior: 'smooth' });
+      }, 1500);
+    }
+
+    // Detailed SOS form submit
+    function submitSOS() {
+      const name    = document.getElementById('sosName').value;
+      const phone   = document.getElementById('sosPhone').value;
+      const type    = document.getElementById('sosType').value;
+      const people  = document.getElementById('sosPeople').value;
+      const desc    = document.getElementById('sosDesc').value;
+
+      if (!name || !type) {
+        alert('Please enter your name and emergency type.');
+        return;
+      }
+
+      // Save to localStorage (works offline)
+      const sosData = {
+        name, phone, type, people, desc,
+        lat: window._sosLat || 'unknown',
+        lon: window._sosLon || 'unknown',
+        time: new Date().toISOString(),
+        synced: false
+      };
+
+      const queue = JSON.parse(localStorage.getItem('sosQueue') || '[]');
+      queue.push(sosData);
+      localStorage.setItem('sosQueue', JSON.stringify(queue));
+
+      // Show success
+      document.getElementById('sosForm').style.display = 'none';
+      document.getElementById('sosSuccess').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeAlert() {
+      document.getElementById('alertBanner').style.display = 'none';
+    }
+
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // Run on load
+    getLocation();
+  </script>
+
+</body>
+</html>

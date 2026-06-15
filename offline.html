@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Offline — ResQNet 2.0</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a3c6e, #0d1f3c);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .offline-box {
+      max-width: 460px;
+    }
+
+    .offline-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #90caf9;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      opacity: 0.8;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .offline-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .offline-feat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 16px 12px;
+      font-size: 13px;
+    }
+
+    .offline-feat .icon {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .offline-feat strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+
+    .offline-feat span {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    .offline-links {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .offline-btn {
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-sos {
+      background: #c0392b;
+      color: white;
+    }
+
+    .btn-map {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-home {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .offline-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .offline-note {
+      font-size: 13px;
+      opacity: 0.5;
+      line-height: 1.6;
+    }
+
+    .status-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(192,57,43,0.9);
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .blink {
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="offline-box">
+    <div class="offline-icon">📡</div>
+    <h1>You're Offline</h1>
+    <p class="subtitle">
+      No internet connection detected.<br/>
+      <strong style="color:#90caf9;">ResQNet still works!</strong>
+      Cached data is available below.
+    </p>
+
+    <div class="offline-features">
+      <div class="offline-feat">
+        <span class="icon">🗺️</span>
+        <strong>Offline Map</strong>
+        <span>Cached shelter locations available</span>
+      </div>
+      <div class="offline-feat">
+        <span class="icon">🆘</span>
+        <strong>SOS Signal</strong>
+        <span>Queued — sends when online</span>
+      </div>
+      <div class="offline-feat">
+        <span class="icon">📋</span>
+        <strong>Emergency Guides</strong>
+        <span>Cached and readable offline</span>
+      </div>
+      <div class="offline-feat">
+        <span class="icon">📞</span>
+        <strong>Helpline Numbers</strong>
+        <span>100 · 101 · 108 · 112</span>
+      </div>
+    </div>
+
+    <div class="offline-links">
+      <a href="sos.html" class="offline-btn btn-sos">🆘 Send SOS</a>
+      <a href="map.html" class="offline-btn btn-map">🗺️ Shelter Map</a>
+      <a href="index.html" class="offline-btn btn-home">🏠 Home</a>
+    </div>
+
+    <p class="offline-note">
+      Your SOS signals and reports are saved locally<br/>
+      and will auto-sync when internet returns.
+    </p>
+  </div>
+
+  <div class="status-bar">
+    <span class="blink">🔴</span>
+    No internet connection — ResQNet offline mode active
+  </div>
+
+  <script>
+    // Auto reload when back online
+    window.addEventListener('online', () => {
+      window.location.href = '/index.html';
+    });
+  </script>
+
+</body>
+</html>
